@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kantin Al-Muhadjirin Bekasi</title>
+  <style>
+    :root{
+      --bg: #2f3f4f;
+      --panel: #2c3a46;
+      --panel-2: #1f2a33;
+      --border: #4aa6ff;
+      --text: #e9f0f6;
+      --muted: #b8c7d6;
+      --accent: #2edc84;
+      --link: #b06cff;
+      --shadow: 0 10px 28px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(74,166,255,.18), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(46,220,132,.12), transparent 55%),
+                  var(--bg);
+      min-height: 100vh;
+      padding: 26px;
+    }
+
+    .app{
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .topbar{
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.15));
+      box-shadow: var(--shadow);
+      padding: 26px 20px 18px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .title{
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .subtitle{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid{
+      margin-top: 24px;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px){
+      body{ padding: 16px; }
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.12));
+      border: 1px solid rgba(74,166,255,.55);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius: var(--radius);
+      background: radial-gradient(500px 120px at 20% 0%, rgba(74,166,255,.18), transparent 60%);
+      pointer-events:none;
+    }
+
+    .card-header{
+      background: linear-gradient(180deg, rgba(46,220,132,.95), rgba(46,220,132,.85));
+      color: #0f1a14;
+      border-radius: 999px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: .2px;
+      border: 2px solid rgba(0,0,0,.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-body{
+      padding: 12px 10px 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .links{
+      display: grid;
+      gap: 6px;
+      justify-items: start;
+      margin: 4px auto 0;
+      width: max-content;
+    }
+
+    a{
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 14px;
+    }
+    a:hover{ filter: brightness(1.12); }
+
+    .status{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      margin: 6px auto 0;
+    }
+    .pill{
+      background: rgba(46,220,132,.18);
+      color: var(--accent);
+      border: 1px solid rgba(46,220,132,.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="title">Kantin Al-Muhadjirin Bekasi</h1>
+      <p class="subtitle">Jl. Pulau Jawa Raya Perumnas 3 Bekasi</p>
+    </header>
+
+    <section class="grid" aria-label="Menu Utama">
+      <article class="card">
+        <div class="card-header">Barang</div>
+        <div class="card-body">
+          <div class="links">
+            <a href="#barang-input">Input</a>
+            <a href="#barang-edit">Edit</a>
+            <a href="#barang-hapus">Hapus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">Penjualan</div>
+        <div class="card-body">
+          <div class="links">
+            <a href="#penjualan-input">Input</a>
+            <a href="#penjualan-edit">Edit</a>
+            <a href="#penjualan-hapus">Hapus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">Detail Penjualan</div>
+        <div class="card-body">
+          <div class="links">
+            <a href="#detail-input">Input</a>
+            <a href="#detail-edit">Edit</a>
+            <a href="#detail-hapus">Hapus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">Pengguna</div>
+        <div class="card-body">
+          <div class="links">
+            <a href="#pengguna-input">Input</a>
+            <a href="#pengguna-edit">Edit</a>
+            <a href="#pengguna-hapus">Hapus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">Jenis Barang</div>
+        <div class="card-body">
+          <div class="links">
+            <a href="#jenis-input">Input</a>
+            <a href="#jenis-edit">Edit</a>
+            <a href="#jenis-hapus">Hapus</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">Status</div>
+        <div class="card-body" style="display:flex; justify-content:center;">
+          <div class="status">
+            <span class="pill">User</span>
+            <span>Login aktif</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
